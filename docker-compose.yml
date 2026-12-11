@@ -1,0 +1,77 @@
+# Local infrastructure and a production-like stack.
+#
+#   docker compose up -d mongo redis qdrant        # infrastructure only; run the API with npm
+#   docker compose --profile app up -d --build     # everything, including API and worker
+#
+# Secrets come from apps/api/.env (see apps/api/.env.example). Values set under `environment`
+# override it, so the containers talk to each other by service name.
+
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    ports: ["127.0.0.1:27017:27017"]
+    volumes: [mongo-data:/data/db]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory-policy", "noeviction"]
+    ports: ["127.0.0.1:6379:6379"]
+    volumes: [redis-data:/data]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+  qdrant:
+    image: qdrant/qdrant:v1.12.4
+    restart: unless-stopped
+    ports: ["127.0.0.1:6333:6333"]
+    volumes: [qdrant-data:/qdrant/storage]
+
+  api:
+    profiles: [app]
+    build: { context: ., dockerfile: apps/api/Dockerfile }
+    restart: unless-stopped
+    env_file: [apps/api/.env]
+    environment: &app-env
+      MONGODB_URI: mongodb://mongo:27017/ai_study
+      REDIS_URL: redis://redis:6379
+      VECTOR_STORE: qdrant
+      QDRANT_URL: http://qdrant:6333
+      STORAGE_DRIVER: local
+      STORAGE_LOCAL_DIR: /data/storage
+      TRUST_PROXY: "1"
+    ports: ["4000:4000"]
+    volumes: [uploads:/data/storage]
+    depends_on:
+      mongo: { condition: service_healthy }
+      redis: { condition: service_healthy }
+      qdrant: { condition: service_started }
+
+  worker:
+    profiles: [app]
+    build: { context: ., dockerfile: apps/api/Dockerfile }
+    restart: unless-stopped
+    command: ["node", "dist/worker.js"]
+    env_file: [apps/api/.env]
+    environment: *app-env
+    # Local storage is shared with the API through the volume; use S3 when scaling across hosts.
+    volumes: [uploads:/data/storage]
+    healthcheck: { disable: true }
+    depends_on:
+      mongo: { condition: service_healthy }
+      redis: { condition: service_healthy }
+
+volumes:
+  mongo-data:
+  redis-data:
+  qdrant-data:
+  uploads:

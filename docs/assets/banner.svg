@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 340" width="1280" height="340" role="img" aria-label="StudyPilot: AI-powered study and exam preparation platform">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e1b4b"/><stop offset="0.6" stop-color="#312e81"/><stop offset="1" stop-color="#4c1d95"/></linearGradient>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a5b4fc"/><stop offset="1" stop-color="#f0abfc"/></linearGradient>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#fff" opacity="0.08"/></pattern>
+    <style>
+      .t{font-family:'Segoe UI',Inter,Helvetica,Arial,sans-serif}
+      .fade{animation:fadein 1s ease-out .2s backwards}.f2{animation-delay:.6s}.f3{animation-delay:1s}
+      @keyframes fadein{from{opacity:0}to{opacity:1}}
+    </style>
+  </defs>
+  <rect width="1280" height="340" rx="18" fill="url(#bg)"/>
+  <rect width="1280" height="340" rx="18" fill="url(#dots)"/>
+  <circle cx="1150" cy="30" r="170" fill="#a78bfa" opacity="0.12"/><circle cx="90" cy="330" r="150" fill="#6366f1" opacity="0.18"/>
+
+  <g class="fade">
+    <rect x="64" y="66" width="66" height="66" rx="16" fill="#fff" opacity="0.12"/>
+    <path d="M97 80 L122 92 L97 104 L72 92 Z" fill="url(#brand)"/><path d="M80 97 V110 Q97 120 114 110 V97 L97 105 Z" fill="#c7d2fe"/>
+    <path d="M122 92 V108" stroke="#f0abfc" stroke-width="3" stroke-linecap="round"/>
+    <text x="150" y="116" class="t" font-size="48" font-weight="700" fill="#fff">Study<tspan fill="url(#brand)">Pilot</tspan></text>
+  </g>
+  <text x="66" y="178" class="t fade f2" font-size="23" fill="#e0e7ff">AI-powered study &amp; exam preparation for JEE, NEET and beyond.</text>
+  <g class="t fade f3" font-size="15" fill="#c4b5fd">
+    <text x="66" y="218">AI tutor with citations  ·  AI quizzes  ·  Spaced-repetition flashcards</text>
+    <text x="66" y="244">Mock exams with rank &amp; percentile  ·  Study planner  ·  Analytics</text>
+  </g>
+  <g class="t fade f3" font-size="12" font-weight="600">
+    <rect x="66" y="270" width="78" height="26" rx="13" fill="#fff" fill-opacity=".1" stroke="#a5b4fc"/><text x="105" y="287" text-anchor="middle" fill="#e0e7ff">Web app</text>
+    <rect x="152" y="270" width="72" height="26" rx="13" fill="#fff" fill-opacity=".1" stroke="#a5b4fc"/><text x="188" y="287" text-anchor="middle" fill="#e0e7ff">Admin</text>
+    <rect x="232" y="270" width="104" height="26" rx="13" fill="#fff" fill-opacity=".1" stroke="#a5b4fc"/><text x="284" y="287" text-anchor="middle" fill="#e0e7ff">Android / iOS</text>
+    <rect x="344" y="270" width="118" height="26" rx="13" fill="#fff" fill-opacity=".1" stroke="#f0abfc"/><text x="403" y="287" text-anchor="middle" fill="#fae8ff">EN · हिन्दी · ਪੰਜਾਬੀ</text>
+  </g>
+
+  <!-- mock exam question card -->
+  <g class="t">
+    <rect x="770" y="40" width="440" height="262" rx="16" fill="#fff"/>
+    <text x="796" y="74" font-size="12" font-weight="700" fill="#6366f1" letter-spacing="1">JEE MAIN · PHYSICS · Q 7 / 75</text>
+    <rect x="1104" y="56" width="84" height="26" rx="8" fill="#eef2ff"/>
+    <text x="1146" y="74" text-anchor="middle" font-size="13" font-weight="700" fill="#312e81" font-family="Consolas,monospace">⏱ 42:18</text>
+    <text x="796" y="106" font-size="15" font-weight="600" fill="#0f172a">A projectile at 45° with u = 20 m/s (g = 10).</text>
+    <text x="796" y="126" font-size="15" font-weight="600" fill="#0f172a">What is its range?</text>
+    <g font-size="14" fill="#334155" xml:space="preserve">
+      <rect x="796" y="142" width="390" height="30" rx="8" fill="#f8fafc" stroke="#e2e8f0"/><text x="812" y="162">A   20 m</text>
+      <rect x="796" y="178" width="390" height="30" rx="8" fill="#f8fafc" stroke="#e2e8f0">
+        <animate attributeName="fill" values="#f8fafc;#f8fafc;#ecfdf5;#ecfdf5;#f8fafc" keyTimes="0;0.3;0.35;0.92;1" dur="5s" repeatCount="indefinite"/>
+        <animate attributeName="stroke" values="#e2e8f0;#e2e8f0;#10b981;#10b981;#e2e8f0" keyTimes="0;0.3;0.35;0.92;1" dur="5s" repeatCount="indefinite"/></rect>
+      <text x="812" y="198">B   40 m</text>
+      <text x="1166" y="198" font-size="15" fill="#10b981" opacity="0">✓<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.3;0.35;0.92;1" dur="5s" repeatCount="indefinite"/></text>
+      <rect x="796" y="214" width="390" height="30" rx="8" fill="#f8fafc" stroke="#e2e8f0"/><text x="812" y="234">C   80 m</text>
+    </g>
+    <rect x="796" y="258" width="390" height="30" rx="8" fill="#eef2ff"/>
+    <text x="810" y="278" font-size="12.5" fill="#4338ca">✨ R = u² sin 2θ / g = 400 / 10 = 40 m  ·  +4 marks</text>
+    <!-- cursor -->
+    <g transform="translate(1120,150)"><path d="M0 0 L0 16 L4.5 12 L8 19 L10.5 18 L7 11 L13 11 Z" fill="#0f172a" stroke="#fff" stroke-width="1">
+      <animateMotion dur="5s" repeatCount="indefinite" values="0,0; -190,40; -190,40; 0,0" keyTimes="0;0.28;0.9;1"/></path></g>
+  </g>
+  <!-- floating stat chips -->
+  <g class="t">
+    <rect x="640" y="262" width="120" height="58" rx="12" fill="#10b981"/>
+    <text x="700" y="286" text-anchor="middle" font-size="11" font-weight="600" fill="#d1fae5">RANK · PERCENTILE</text>
+    <text x="700" y="308" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">#2 · 67th</text>
+    <animateTransform attributeName="transform" type="translate" values="0,0;0,-5;0,0" dur="3s" repeatCount="indefinite"/>
+  </g>
+  <g class="t">
+    <rect x="1130" y="6" width="124" height="40" rx="12" fill="#f97316"/>
+    <text x="1192" y="32" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">🔥 7-day streak</text>
+    <animateTransform attributeName="transform" type="translate" values="0,0;0,4;0,0" dur="2.6s" repeatCount="indefinite"/>
+  </g>
+</svg>

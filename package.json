@@ -1,0 +1,36 @@
+{
+  "name": "ai-study-platform",
+  "private": true,
+  "version": "0.1.0",
+  "description": "AI-powered study and exam preparation platform (monorepo)",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:all": "node scripts/dev.mjs --mobile",
+    "dev:api": "npm run dev -w @asp/api",
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "seed": "npm run seed -w @asp/api",
+    "dev:web": "npm run dev -w @asp/web",
+    "dev:admin": "npm run dev -w @asp/admin",
+    "dev:mobile": "npm run start -w @asp/mobile",
+    "worker": "npm run worker -w @asp/api"
+  },
+  "allowScripts": {
+    "argon2@0.45.2": true,
+    "esbuild@0.28.2": true,
+    "mongodb-memory-server@11.4.0": true
+  },
+  "overrides": {
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  }
+}

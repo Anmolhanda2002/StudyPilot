@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 690" width="1220" height="690" role="img" aria-label="StudyPilot architecture and request flow">
+  <defs><style>.t{font-family:'Segoe UI',Inter,Helvetica,Arial,sans-serif}.fade{animation:fadein 1s ease-out .2s backwards}@keyframes fadein{from{opacity:0}to{opacity:1}}</style>
+  <pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#6366f1" opacity=".12"/></pattern></defs>
+  <rect width="1220" height="690" rx="18" fill="#f8fafc"/><rect width="1220" height="690" rx="18" fill="url(#g)"/>
+  <text x="40" y="50" class="t" font-size="22" font-weight="700" fill="#1e1b4b">One API, three clients</text>
+  <text x="40" y="74" class="t" font-size="13" fill="#64748b">Upload → vectors → cited answer → reminders</text>
+  <path id="webApi" d="M260,160 C370,160 380,255 480,255" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5 5"/>
+  <path id="apiWeb" d="M480,275 C380,275 370,180 260,180" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5 5"/>
+  <path id="adminApi" d="M260,310 H480" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5 5"/>
+  <path id="mobApi" d="M260,450 C370,450 380,345 480,345" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5 5"/>
+  <path id="apiMob" d="M480,365 C385,365 370,470 260,470" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5 5"/>
+  <path id="rzApi" d="M610,108 V220" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5 5"/>
+  <path id="apiLlm" d="M740,250 C820,250 820,150 900,150" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5 5"/>
+  <path id="llmApi" d="M900,175 C830,175 830,270 740,270" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5 5"/>
+  <path id="apiQd" d="M740,320 C820,320 830,300 900,300" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5 5"/>
+  <path id="apiMongo" d="M550,400 C550,460 385,460 385,520" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5 5"/>
+  <path id="apiStore" d="M600,400 C600,460 575,460 575,520" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5 5"/>
+  <path id="apiRedis" d="M660,400 C660,460 765,460 765,520" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5 5"/>
+  <path id="redisWorker" d="M850,560 C930,560 960,540 960,490" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5 5"/>
+  <path id="workerQd" d="M1040,390 V330" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5 5"/>
+  <path id="workerPush" d="M1100,490 V540" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5 5"/>
+  <text x="372" y="200" text-anchor="middle" class="t" font-size="11" fill="#94a3b8">HTTPS · Bearer JWT</text>
+  <text x="372" y="302" text-anchor="middle" class="t" font-size="11" fill="#94a3b8">same API</text>
+  <text x="372" y="410" text-anchor="middle" class="t" font-size="11" fill="#94a3b8">SecureStore tokens</text>
+  <text x="622" y="170" text-anchor="start" class="t" font-size="11" fill="#94a3b8">signed webhook</text>
+  <text x="830" y="205" text-anchor="middle" class="t" font-size="11" fill="#94a3b8">fallback chain</text>
+  <text x="900" y="550" text-anchor="end" class="t" font-size="11" fill="#94a3b8">jobs</text>
+  <text x="1050" y="365" text-anchor="start" class="t" font-size="11" fill="#94a3b8">vectors</text>
+  <text x="1110" y="520" text-anchor="start" class="t" font-size="11" fill="#94a3b8">push</text>
+  
+  <g class="fade"><rect x="40" y="110" width="220" height="100" rx="14" fill="#ffffff" stroke="#6366f1" stroke-width="1.8"/>
+  <rect x="40" y="110" width="6" height="100" rx="3" fill="#6366f1"/>
+  <text x="153" y="150" text-anchor="middle" class="t" font-size="16" font-weight="700" fill="#1e1b4b">Student web</text>
+  <text x="153" y="170" text-anchor="middle" class="t" font-size="11.5" fill="#64748b">Next.js · :3000</text><text x="153" y="186" text-anchor="middle" class="t" font-size="11.5" fill="#64748b">27 routes</text></g>
+  
+  <g class="fade"><rect x="40" y="260" width="220" height="100" rx="14" fill="#ffffff" stroke="#7c3aed" stroke-width="1.8"/>
+  <rect x="40" y="260" width="6" height="100" rx="3" fill="#7c3aed"/>
+  <text x="153" y="300" text-anchor="middle" class="t" font-size="16" font-weight="700" fill="#1e1b4b">Admin dashboard</text>
+  <text x="153" y="320" text-anchor="middle" class="t" font-size="11.5" fill="#64748b">Next.js · :3001</text><text x="153" y="336" text-anchor="middle" class="t" font-size="11.5" fill="#64748b">22 routes</text></g>
+  
+  <g class="fade"><rect x="40" y="410" width="220" height="100" rx="14" fill="#ffffff" stroke="#f59e0b" stroke-width="1.8"/>
+  <rect x="40" y="410" width="6" height="100" rx="3" fill="#f59e0b"/>
+  <text x="153" y="450" text-anchor="middle" class="t" font-size="16" font-weight="700" fill="#1e1b4b">Mobile app</text>
+  <text x="153" y="470" text-anchor="middle" class="t" font-size="11.5" fill="#64748b">Expo Router</text><text x="153" y="486" text-anchor="middle" class="t" font-size="11.5" fill="#64748b">Android · iOS</text></g>
+  
+  <g class="fade"><rect x="480" y="220" width="260" height="180" rx="14" fill="#ffffff" stroke="#4f46e5" stroke-width="1.8"/>
+  <rect x="480" y="220" width="6" height="180" rx="3" fill="#4f46e5"/>
+  <text x="613" y="284" text-anchor="middle" class="t" font-size="16" font-weight="700" fill="#1e1b4b">API</text>
+  <text x="613" y="304" text-anchor="middle" class="t" font-size="11.5" fill="#64748b">Express 5 · TypeScript · :4000</text><text x="613" y="320" text-anchor="middle" class="t" font-size="11.5" fill="#64748b">auth · RBAC · tenancy</text><text x="613" y="336" text-anchor="middle" class="t" font-size="11.5" fill="#64748b">Zod → OpenAPI · rate limits</text><text x="613" y="352" text-anchor="middle" class="t" font-size="11.5" fill="#64748b">20 modules</text></g>
+  
+  <g class="fade"><rect x="480" y="38" width="260" height="70" rx="14" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
+  <rect x="480" y="38" width="6" height="70" rx="3" fill="#0f766e"/>
+  <text x="613" y="71" text-anchor="middle" class="t" font-size="16" font-weight="700" fill="#1e1b4b">Razorpay</text>
+  <text x="613" y="91" text-anchor="middle" class="t" font-size="11.5" fill="#64748b">checkout · signed webhooks</text></g>
+  
+  <g class="fade"><rect x="900" y="100" width="280" height="100" rx="14" fill="#ffffff" stroke="#9333ea" stroke-width="1.8"/>
+  <rect x="900" y="100" width="6" height="100" rx="3" fill="#9333ea"/>
+  <text x="1043" y="140" text-anchor="middle" class="t" font-size="16" font-weight="700" fill="#1e1b4b">LLM providers</text>
+  <text x="1043" y="160" text-anchor="middle" class="t" font-size="11.5" fill="#64748b">Gemini → Groq → Ollama</text><text x="1043" y="176" text-anchor="middle" class="t" font-size="11.5" fill="#64748b">dev: deterministic fallback</text></g>
+  
+  <g class="fade"><rect x="900" y="250" width="280" height="80" rx="14" fill="#ffffff" stroke="#e11d48" stroke-width="1.8"/>
+  <rect x="900" y="250" width="6" height="80" rx="3" fill="#e11d48"/>
+  <text x="1043" y="288" text-anchor="middle" class="t" font-size="16" font-weight="700" fill="#1e1b4b">Vector store</text>
+  <text x="1043" y="308" text-anchor="middle" class="t" font-size="11.5" fill="#64748b">MongoDB cosine · or Qdrant</text></g>
+  
+  <g class="fade"><rect x="900" y="390" width="280" height="100" rx="14" fill="#ffffff" stroke="#dc2626" stroke-width="1.8"/>
+  <rect x="900" y="390" width="6" height="100" rx="3" fill="#dc2626"/>
+  <text x="1043" y="430" text-anchor="middle" class="t" font-size="16" font-weight="700" fill="#1e1b4b">Worker + scheduler</text>
+  <text x="1043" y="450" text-anchor="middle" class="t" font-size="11.5" fill="#64748b">BullMQ consumer</text><text x="1043" y="466" text-anchor="middle" class="t" font-size="11.5" fill="#64748b">reminders · timers · expiry</text></g>
+  
+  <g class="fade"><rect x="300" y="520" width="170" height="80" rx="14" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
+  <rect x="300" y="520" width="6" height="80" rx="3" fill="#16a34a"/>
+  <text x="388" y="558" text-anchor="middle" class="t" font-size="16" font-weight="700" fill="#1e1b4b">MongoDB</text>
+  <text x="388" y="578" text-anchor="middle" class="t" font-size="11.5" fill="#64748b">Mongoose · soft delete</text></g>
+  
+  <g class="fade"><rect x="490" y="520" width="170" height="80" rx="14" fill="#ffffff" stroke="#0ea5e9" stroke-width="1.8"/>
+  <rect x="490" y="520" width="6" height="80" rx="3" fill="#0ea5e9"/>
+  <text x="578" y="558" text-anchor="middle" class="t" font-size="16" font-weight="700" fill="#1e1b4b">File storage</text>
+  <text x="578" y="578" text-anchor="middle" class="t" font-size="11.5" fill="#64748b">local disk / S3 / R2</text></g>
+  
+  <g class="fade"><rect x="680" y="520" width="170" height="80" rx="14" fill="#ffffff" stroke="#dc2626" stroke-width="1.8"/>
+  <rect x="680" y="520" width="6" height="80" rx="3" fill="#dc2626"/>
+  <text x="768" y="558" text-anchor="middle" class="t" font-size="16" font-weight="700" fill="#1e1b4b">Redis</text>
+  <text x="768" y="578" text-anchor="middle" class="t" font-size="11.5" fill="#64748b">queue · shared limits</text></g>
+  
+  <g class="fade"><rect x="990" y="540" width="190" height="64" rx="14" fill="#ffffff" stroke="#ea580c" stroke-width="1.8"/>
+  <rect x="990" y="540" width="6" height="64" rx="3" fill="#ea580c"/>
+  <text x="1088" y="570" text-anchor="middle" class="t" font-size="16" font-weight="700" fill="#1e1b4b">Expo push</text>
+  <text x="1088" y="590" text-anchor="middle" class="t" font-size="11.5" fill="#64748b">notifications</text></g>
+  <circle r="6.5" fill="#6366f1" stroke="#fff" stroke-width="2" opacity="0"><animateMotion dur="13s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.0000;0.1000;1" calcMode="linear"><mpath href="#webApi"/></animateMotion>
+    <animate attributeName="opacity" dur="13s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.0000;0.1000"/></circle>
+  <circle r="6.5" fill="#0ea5e9" stroke="#fff" stroke-width="2" opacity="0"><animateMotion dur="13s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.1000;0.2000;1" calcMode="linear"><mpath href="#apiStore"/></animateMotion>
+    <animate attributeName="opacity" dur="13s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.1000;0.2000"/></circle>
+  <circle r="6.5" fill="#16a34a" stroke="#fff" stroke-width="2" opacity="0"><animateMotion dur="13s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.1000;0.2000;1" calcMode="linear"><mpath href="#apiMongo"/></animateMotion>
+    <animate attributeName="opacity" dur="13s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.1000;0.2000"/></circle>
+  <circle r="6.5" fill="#dc2626" stroke="#fff" stroke-width="2" opacity="0"><animateMotion dur="13s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.2000;0.3000;1" calcMode="linear"><mpath href="#apiRedis"/></animateMotion>
+    <animate attributeName="opacity" dur="13s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.2000;0.3000"/></circle>
+  <circle r="6.5" fill="#dc2626" stroke="#fff" stroke-width="2" opacity="0"><animateMotion dur="13s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.3000;0.4000;1" calcMode="linear"><mpath href="#redisWorker"/></animateMotion>
+    <animate attributeName="opacity" dur="13s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.3000;0.4000"/></circle>
+  <circle r="6.5" fill="#e11d48" stroke="#fff" stroke-width="2" opacity="0"><animateMotion dur="13s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.3000;0.4000;1" calcMode="linear"><mpath href="#workerQd"/></animateMotion>
+    <animate attributeName="opacity" dur="13s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.3000;0.4000"/></circle>
+  <circle r="6.5" fill="#f59e0b" stroke="#fff" stroke-width="2" opacity="0"><animateMotion dur="13s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.4000;0.5000;1" calcMode="linear"><mpath href="#mobApi"/></animateMotion>
+    <animate attributeName="opacity" dur="13s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.4000;0.5000"/></circle>
+  <circle r="6.5" fill="#16a34a" stroke="#fff" stroke-width="2" opacity="0"><animateMotion dur="13s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.5000;0.6000;1" calcMode="linear"><mpath href="#apiMongo"/></animateMotion>
+    <animate attributeName="opacity" dur="13s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.5000;0.6000"/></circle>
+  <circle r="6.5" fill="#e11d48" stroke="#fff" stroke-width="2" opacity="0"><animateMotion dur="13s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.5000;0.6000;1" calcMode="linear"><mpath href="#apiQd"/></animateMotion>
+    <animate attributeName="opacity" dur="13s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.5000;0.6000"/></circle>
+  <circle r="6.5" fill="#9333ea" stroke="#fff" stroke-width="2" opacity="0"><animateMotion dur="13s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.6000;0.7000;1" calcMode="linear"><mpath href="#apiLlm"/></animateMotion>
+    <animate attributeName="opacity" dur="13s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.6000;0.7000"/></circle>
+  <circle r="6.5" fill="#9333ea" stroke="#fff" stroke-width="2" opacity="0"><animateMotion dur="13s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.7000;0.8000;1" calcMode="linear"><mpath href="#llmApi"/></animateMotion>
+    <animate attributeName="opacity" dur="13s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.7000;0.8000"/></circle>
+  <circle r="6.5" fill="#f59e0b" stroke="#fff" stroke-width="2" opacity="0"><animateMotion dur="13s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.7000;0.8000;1" calcMode="linear"><mpath href="#apiMob"/></animateMotion>
+    <animate attributeName="opacity" dur="13s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.7000;0.8000"/></circle>
+  <circle r="6.5" fill="#0f766e" stroke="#fff" stroke-width="2" opacity="0"><animateMotion dur="13s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.8000;0.9000;1" calcMode="linear"><mpath href="#rzApi"/></animateMotion>
+    <animate attributeName="opacity" dur="13s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.8000;0.9000"/></circle>
+  <circle r="6.5" fill="#7c3aed" stroke="#fff" stroke-width="2" opacity="0"><animateMotion dur="13s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.8000;0.9000;1" calcMode="linear"><mpath href="#adminApi"/></animateMotion>
+    <animate attributeName="opacity" dur="13s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.8000;0.9000"/></circle>
+  <circle r="6.5" fill="#ea580c" stroke="#fff" stroke-width="2" opacity="0"><animateMotion dur="13s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.9000;1.0000;1" calcMode="linear"><mpath href="#workerPush"/></animateMotion>
+    <animate attributeName="opacity" dur="13s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.9000;1.0000"/></circle>
+  <circle r="6.5" fill="#6366f1" stroke="#fff" stroke-width="2" opacity="0"><animateMotion dur="13s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.9000;1.0000;1" calcMode="linear"><mpath href="#apiWeb"/></animateMotion>
+    <animate attributeName="opacity" dur="13s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.9000;1.0000"/></circle>
+  <rect x="110" y="630" width="1000" height="40" rx="10" fill="#eef2ff" stroke="#c7d2fe"/>
+  <text x="610" y="657" text-anchor="middle" class="t" font-size="15" font-weight="600" fill="#312e81" opacity="1">1 · A student uploads notes (PDF, DOCX, TXT or an image) from the web app<animate attributeName="opacity" dur="13s" repeatCount="indefinite" calcMode="discrete" values="1;0" keyTimes="0;0.1000"/></text>
+  <text x="610" y="657" text-anchor="middle" class="t" font-size="15" font-weight="600" fill="#312e81" opacity="0">2 · File stored (disk / S3), document record saved, plan quota checked<animate attributeName="opacity" dur="13s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.1000;0.2000"/></text>
+  <text x="610" y="657" text-anchor="middle" class="t" font-size="15" font-weight="600" fill="#312e81" opacity="0">3 · Ingestion job queued (BullMQ on Redis, or the in-process queue)<animate attributeName="opacity" dur="13s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.2000;0.3000"/></text>
+  <text x="610" y="657" text-anchor="middle" class="t" font-size="15" font-weight="600" fill="#312e81" opacity="0">4 · Worker extracts text (OCR if scanned), chunks per page, embeds, upserts vectors<animate attributeName="opacity" dur="13s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.3000;0.4000"/></text>
+  <text x="610" y="657" text-anchor="middle" class="t" font-size="15" font-weight="600" fill="#312e81" opacity="0">5 · On the mobile app the student asks the AI tutor a question<animate attributeName="opacity" dur="13s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.4000;0.5000"/></text>
+  <text x="610" y="657" text-anchor="middle" class="t" font-size="15" font-weight="600" fill="#312e81" opacity="0">6 · Readable documents resolved in MongoDB first, then a filtered vector search<animate attributeName="opacity" dur="13s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.5000;0.6000"/></text>
+  <text x="610" y="657" text-anchor="middle" class="t" font-size="15" font-weight="600" fill="#312e81" opacity="0">7 · Grounded prompt sent down the chain: Gemini → Groq → Ollama<animate attributeName="opacity" dur="13s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.6000;0.7000"/></text>
+  <text x="610" y="657" text-anchor="middle" class="t" font-size="15" font-weight="600" fill="#312e81" opacity="0">8 · Answer streamed back (SSE) with page-level citations<animate attributeName="opacity" dur="13s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.7000;0.8000"/></text>
+  <text x="610" y="657" text-anchor="middle" class="t" font-size="15" font-weight="600" fill="#312e81" opacity="0">9 · Razorpay's signed webhook activates Pro · admins see AI usage and cost<animate attributeName="opacity" dur="13s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.8000;0.9000"/></text>
+  <text x="610" y="657" text-anchor="middle" class="t" font-size="15" font-weight="600" fill="#312e81" opacity="0">10 · Scheduler sends study and flashcard reminders: push, in-app and email<animate attributeName="opacity" dur="13s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.9000;1.0000"/></text>
+</svg>
